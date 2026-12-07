@@ -1,0 +1,49 @@
+openapi: 3.0.0
+info:
+  title: Mini Shop API
+  version: "1.0"
+paths:
+  /orders:
+    post:
+      summary: Create an order
+      operationId: create_order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+      responses:
+        "201":
+          description: Order created
+  /orders/{order_id}:
+    get:
+      summary: Get an order
+      operationId: get_order
+      responses:
+        "200":
+          description: The order
+    delete:
+      summary: Cancel an order
+      operationId: cancel_order
+      responses:
+        "204":
+          description: Cancelled
+  /products:
+    get:
+      summary: List products
+      operationId: list_products
+      responses:
+        "200":
+          description: Products
+components:
+  schemas:
+    OrderRequest:
+      type: object
+      required: [user_id, items]
+      properties:
+        user_id:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object

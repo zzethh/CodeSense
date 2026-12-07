@@ -1,0 +1,79 @@
+How to run CodeSense
+====================
+Run every command from the hcl/code folder.
+
+
+1. Requirements
+---------------
+  - Python 3.10+ and git, with internet access (to clone GitHub repositories and install packages)
+  - For generated answers: Ollama running locally with these models (optional; without it the app still runs
+    and shows the retrieved evidence as a summary instead of a written answer):
+        ollama pull qwen3-coder:30b       text answers
+        ollama pull gemma3:27b            describes screenshots and diagrams
+        ollama serve                      (skip if it is already running on http://localhost:11434)
+
+
+2. One-time setup
+-----------------
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+
+
+3. Start the backend (terminal 1)
+---------------------------------
+    export CODESENSE_JWT_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+    .venv/bin/python -m codesense.api
+
+  The API listens on http://localhost:8000 (Swagger UI at http://localhost:8000/docs).
+  Check it:  curl localhost:8000/api/health
+             "llm":"qwen3-coder:30b"  -> the model is connected
+             "llm":"extractive"       -> no model reachable (see section 1)
+
+
+4. Start the UI (terminal 2)
+----------------------------
+    CODESENSE_API_URL=http://localhost:8000 .venv/bin/streamlit run codesense/ui/app.py
+
+  Open http://localhost:8501
+
+
+5. Use it
+---------
+  1. Register (choose any username and a password of at least 8 characters), then log in.
+  2. Sidebar -> "Ingest a repository": paste a public GitHub URL, for example
+         https://github.com/inventree/InvenTree
+     or upload a repository ZIP. Wait until the status shows "ready" (InvenTree takes about 2 minutes).
+  3. Chat tab: ask a question about the selected repository, for example
+         What does PurchaseOrder.cancel_order do, and from which order statuses can an order be cancelled?
+         Which screenshot explains API superuser roles and which docs section embeds it?
+         Who calls StockItem.convert_to_variant?
+     Each answer lists its cited evidence (file and line range, or the image), the plan (including how the question was routed),
+     the trace and the guardrails.
+     Conversations are saved on the server: use the "Conversation" box above the chat to continue an earlier one, start a new
+     one, or delete one. Follow-up questions such as "And what happens when stock is too low?" or "Who calls it?" are
+     understood from the earlier turns (the last 5 exchanges plus a running summary are used).
+  4. Analyze tab: pick a type and a target, then "Run analysis":
+         impact                    target: PurchaseOrder.cancel_order
+         security                  target: src/backend/InvenTree/InvenTree/*   (or leave empty for the whole repository)
+         log_rca                   target: a log or test-report path, or paste a stack trace in the question box
+         architecture_consistency  target: an image path such as docs/docs/assets/images/plugin/enable_schedule.png,
+                                   an OpenAPI file, or a .sql file
+  5. Generate tests tab: enter a function, method or class (for example StockItem.save), choose a framework, and read the
+     suggested tests (they are shown for review and are never run).
+  6. Repository tab: ingestion summary and a file/line viewer.
+
+  The first question after a model is loaded from disk can take a few minutes; the following ones take seconds.
+
+
+6. Optional: load a repository from the command line
+----------------------------------------------------
+    .venv/bin/python -m codesense.pipeline --github https://github.com/inventree/InvenTree
+    .venv/bin/python -m codesense.pipeline --zip path/to/repo.zip
+
+  This builds the stored files under data/repos/<repo_id>/ and prints the repo_id and index statistics.
+  Repositories loaded this way are not visible in the UI or API (they have no owner); ingest through the UI to chat with them.
+
+
+7. Stop
+-------
+  Press Ctrl+C in each terminal.

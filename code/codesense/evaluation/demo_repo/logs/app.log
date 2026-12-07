@@ -1,0 +1,11 @@
+2024-05-01 10:00:01,100 INFO  app.main Starting Mini Shop
+2024-05-01 10:00:07,300 ERROR app.main POST /orders failed for user 7
+Traceback (most recent call last):
+  File "/srv/mini-shop/app/main.py", line 23, in create_order
+    order_id = service.create_order(body["user_id"], body["items"])
+  File "/srv/mini-shop/app/services.py", line 15, in create_order
+    self.inventory.reserve(item["sku"], item["quantity"])
+  File "/srv/mini-shop/app/inventory.py", line 19, in reserve
+    raise InsufficientStockError(f"not enough stock for {sku}")
+app.inventory.InsufficientStockError: not enough stock for SKU-1042
+2024-05-01 10:00:09,000 WARN  app.cache cache miss rate high

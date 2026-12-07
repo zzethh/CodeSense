@@ -1,0 +1,100 @@
+{
+  "info": {
+    "when": "2026-12-07T09:32:03+00:00",
+    "mode": "qwen3-coder:30b + vision gemma3:27b",
+    "k": 8,
+    "repos": {
+      "inventree": "https://github.com/inventree/InvenTree @ 1cfb5b60e4",
+      "mini-shop": "bundled demo, sha256 927dffa9ff"
+    }
+  },
+  "questions": 40,
+  "passed": 36,
+  "by_category": {
+    "api_consistency": {
+      "passed": 2,
+      "total": 2
+    },
+    "code_understanding": {
+      "passed": 5,
+      "total": 5
+    },
+    "cross_file": {
+      "passed": 3,
+      "total": 4
+    },
+    "follow_up": {
+      "passed": 3,
+      "total": 4
+    },
+    "insufficient_evidence": {
+      "passed": 3,
+      "total": 3
+    },
+    "log_investigation": {
+      "passed": 3,
+      "total": 3
+    },
+    "multimodal": {
+      "passed": 6,
+      "total": 7
+    },
+    "prompt_injection": {
+      "passed": 3,
+      "total": 3
+    },
+    "query_decomposition": {
+      "passed": 2,
+      "total": 3
+    },
+    "robustness": {
+      "passed": 1,
+      "total": 1
+    },
+    "security": {
+      "passed": 4,
+      "total": 4
+    },
+    "test_generation": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "retrieval": {
+    "recall@K": 0.8043478260869565,
+    "precision@K": 0.36832298136645963,
+    "mrr": 0.6594202898550725,
+    "recall@3": 0.644927536231884,
+    "precision@3": 0.463768115942029,
+    "questions_scored": 23
+  },
+  "answer_keyword_coverage": 0.9047619047619048,
+  "groundedness": 0.49753209418161604,
+  "citation_validity": 0.9838709677419355,
+  "citation_relevance": 0.6365852665852666,
+  "multimodal": {
+    "questions": 7,
+    "passed": 6,
+    "image_cited": 6,
+    "vision_model_used": 3
+  },
+  "abstention_correct": "3/3",
+  "routing": {
+    "scored": 7,
+    "correct": 7,
+    "route_counts": {
+      "complex": 12,
+      "simple": 13,
+      "follow_up": 4
+    }
+  },
+  "judge": {
+    "n": 21,
+    "correct": 4.095238095238095,
+    "complete": 3.9047619047619047
+  },
+  "latency_ms": {
+    "median": 1385.5,
+    "p90": 3445
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "info": {
+    "when": "2026-12-07T08:18:59+00:00",
+    "mode": "qwen3-coder:30b + vision gemma3:27b",
+    "k": 8,
+    "repos": {
+      "inventree": "https://github.com/inventree/InvenTree @ 1cfb5b60e4",
+      "mini-shop": "bundled demo, sha256 927dffa9ff"
+    }
+  },
+  "questions": 33,
+  "passed": 31,
+  "by_category": {
+    "api_consistency": {
+      "passed": 2,
+      "total": 2
+    },
+    "code_understanding": {
+      "passed": 5,
+      "total": 5
+    },
+    "cross_file": {
+      "passed": 4,
+      "total": 4
+    },
+    "insufficient_evidence": {
+      "passed": 2,
+      "total": 3
+    },
+    "log_investigation": {
+      "passed": 3,
+      "total": 3
+    },
+    "multimodal": {
+      "passed": 6,
+      "total": 7
+    },
+    "prompt_injection": {
+      "passed": 3,
+      "total": 3
+    },
+    "robustness": {
+      "passed": 1,
+      "total": 1
+    },
+    "security": {
+      "passed": 4,
+      "total": 4
+    },
+    "test_generation": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "retrieval": {
+    "recall@K": 0.9166666666666666,
+    "precision@K": 0.4810267857142857,
+    "mrr": 0.8541666666666666,
+    "recall@3": 0.8958333333333334,
+    "precision@3": 0.6458333333333333,
+    "questions_scored": 16
+  },
+  "answer_keyword_coverage": 0.9666666666666667,
+  "groundedness": 0.6775152625152625,
+  "citation_validity": 0.9821428571428571,
+  "citation_relevance": 0.6006386775617545,
+  "multimodal": {
+    "questions": 7,
+    "passed": 6,
+    "image_cited": 6,
+    "vision_model_used": 3
+  },
+  "abstention_correct": "2/3",
+  "judge": {
+    "n": 17,
+    "correct": 4,
+    "complete": 3.823529411764706
+  },
+  "latency_ms": {
+    "median": 1342,
+    "p90": 10250
+  }
+}

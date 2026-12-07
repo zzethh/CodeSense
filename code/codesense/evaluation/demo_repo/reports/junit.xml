@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<testsuites>
+<testsuite name="tests.test_orders" tests="1" failures="1" errors="0" skipped="0">
+  <testcase classname="tests.test_orders.TestOrders" name="test_create_order_out_of_stock" time="0.01">
+    <failure message="InsufficientStockError not raised">Traceback (most recent call last):
+  File "/ci/work/tests/test_orders.py", line 15, in test_create_order_out_of_stock
+    OrderService(FakeDb()).create_order(1, [{"sku": "SKU-1042", "quantity": 5}])
+  File "/ci/work/app/services.py", line 15, in create_order
+    self.inventory.reserve(item["sku"], item["quantity"])
+AssertionError: InsufficientStockError not raised</failure>
+  </testcase>
+</testsuite>
+</testsuites>

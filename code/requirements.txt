@@ -1,0 +1,21 @@
+# core
+pymupdf
+pyyaml
+defusedxml
+networkx
+pydantic
+# agent / API / UI
+langgraph
+fastapi
+uvicorn[standard]
+python-multipart
+pyjwt
+argon2-cffi
+httpx
+streamlit
+requests
+# vector search (optional at run time; the vector test is skipped without it)
+chromadb
+# sentence-transformers          # optional: real embedding model (pulls in PyTorch); needed only for CODESENSE_VECTORS=on
+# tests
+pytest
